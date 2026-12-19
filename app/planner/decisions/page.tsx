@@ -44,7 +44,7 @@ export default function DecisionsPage() {
         <div className="mt-8">
           <EmptyState
             title="Add a vehicle before comparing options"
-            body="Decisions compare keep, rotate and replace for a vehicle you have entered. Start in Fleet."
+            body="Decisions compare repair, rotate and replace for a vehicle in the fleet. Start by adding a vehicle."
           />
         </div>
       </section>
@@ -64,9 +64,9 @@ export default function DecisionsPage() {
       <div>
         <h1 className="font-display text-2xl font-semibold">Decisions</h1>
         <p className="mt-2 max-w-3xl text-[15px] leading-7 text-slate">
-          Compare keep, rotate and replace over the same horizon using figures you enter. This is a
-          manual comparison, not an automated forecast. Roadworthiness decisions remain with qualified
-          professionals.
+          Compare the financial and operational impact of keeping, rotating or replacing a vehicle
+          over the same horizon. These figures support a planning decision; they are not a guarantee
+          of future cost. Roadworthiness remains with qualified professionals.
         </p>
       </div>
 
@@ -296,8 +296,8 @@ export default function DecisionsPage() {
           <div>
             <h2 className="font-display text-xl font-semibold">Priorities</h2>
             <p className="mt-2 max-w-2xl text-[15px] leading-7 text-slate">
-              Ranking uses recorded spend, recorded downtime, or the keep repair estimate you entered.
-              It is not a risk score.
+              Ranking uses recorded spend, recorded downtime, or the keep repair estimate held for
+              each vehicle. It is not a risk score.
             </p>
           </div>
           <SelectInput
@@ -308,7 +308,7 @@ export default function DecisionsPage() {
           >
             <option value="spend">Recorded maintenance spend</option>
             <option value="downtime">Recorded downtime</option>
-            <option value="projected">Entered projected repair cost</option>
+            <option value="projected">Projected repair cost</option>
           </SelectInput>
         </div>
         {ranked.length === 0 ? (
@@ -328,7 +328,7 @@ export default function DecisionsPage() {
                     : sort === "downtime" && row.downtimeDays !== undefined
                       ? `Ranked by recorded downtime of ${row.downtimeDays} days.`
                       : row.projected !== undefined
-                        ? `Ranked by the projected repair cost you entered: ${formatMoney(row.projected, row.vehicle.currency)}.`
+                        ? `Ranked by projected repair cost of ${formatMoney(row.projected, row.vehicle.currency)}.`
                         : row.reason}
                 </p>
               </li>
@@ -351,7 +351,7 @@ function AssumptionCard({
   return (
     <div className="rounded-[12px] border border-line bg-white p-4">
       <h2 className="font-display text-lg font-semibold">{title}</h2>
-      <p className="mt-1 text-xs uppercase tracking-[0.08em] text-slate">User assumptions</p>
+      <p className="mt-1 text-xs uppercase tracking-[0.08em] text-slate">Planning figures</p>
       <div className="mt-4 space-y-3">{children}</div>
     </div>
   );
@@ -432,7 +432,7 @@ function CompareRow({
 }
 
 function rangeText(low?: number, high?: number, currency?: string) {
-  if (low === undefined && high === undefined) return "Not entered";
+  if (low === undefined && high === undefined) return "Not recorded";
   const format = (value: number) => (currency ? formatMoney(value, currency) : String(value));
   if (low !== undefined && high !== undefined) return `${format(low)} – ${format(high)}`;
   return format((low ?? high) as number);

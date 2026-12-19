@@ -7,7 +7,7 @@ export const instant = false;
 
 export const metadata: Metadata = {
   title: "Planner",
-  description: "Add vehicles, record maintenance and compare keep, rotate and replace.",
+  description: "Review fleet maintenance history and compare repair, rotate and replace.",
 };
 
 export default function PlannerLayout({ children }: { children: React.ReactNode }) {

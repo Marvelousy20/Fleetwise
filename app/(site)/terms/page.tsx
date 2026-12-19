@@ -28,9 +28,9 @@ export default function TermsPage() {
           <section>
             <h2 className="font-display text-xl font-semibold text-asphalt">Accuracy of inputs</h2>
             <p className="mt-3">
-              Calculations use the vehicles, costs, downtime and assumptions you enter. You are
-              responsible for the accuracy and completeness of those inputs, including imported CSV
-              rows after you confirm them.
+              Planning outputs use the vehicles, costs, downtime and assumptions available in the
+              planner. You are responsible for the accuracy and completeness of those records,
+              including files imported after you confirm them.
             </p>
           </section>
           <section>
@@ -38,10 +38,9 @@ export default function TermsPage() {
               Estimates and human verification
             </h2>
             <p className="mt-3">
-              Comparisons, ranges and rankings are planning aids. A manual comparison is not a forecast
-              of future breakdowns or costs. The planner does not certify vehicle safety or
-              roadworthiness and does not guarantee future costs or savings. Maintenance and continued-use
-              decisions remain with qualified professionals.
+              Comparisons, ranges and rankings are planning aids. They are not a guarantee of future
+              breakdowns or costs. The planner does not certify vehicle safety or roadworthiness.
+              Maintenance and continued-use decisions remain with qualified professionals.
             </p>
           </section>
           <section>
@@ -56,7 +55,7 @@ export default function TermsPage() {
             <h2 className="font-display text-xl font-semibold text-asphalt">Intellectual property</h2>
             <p className="mt-3">
               The Fleetwise name, site design and planner software belong to {operator}. Records you
-              enter remain yours. You may export those records for your own business use.
+              add remain yours. You may export those records for your own business use.
             </p>
           </section>
           <section>

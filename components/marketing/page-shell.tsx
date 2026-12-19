@@ -36,7 +36,7 @@ export function PageIntro({
   children: ReactNode;
 }) {
   return (
-    <Container className="pt-10 pb-8 md:pt-14 md:pb-10">
+    <Container className="pt-8 pb-6 md:pt-10 md:pb-8">
       <h1 className="max-w-3xl font-display text-[2rem] font-semibold leading-[1.15] tracking-[-0.03em] text-asphalt md:text-[2.6rem]">
         {title}
       </h1>

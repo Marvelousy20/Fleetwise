@@ -64,8 +64,8 @@ export default function FleetPage() {
           <h1 className="font-display text-2xl font-semibold">Fleet</h1>
           <p className="mt-2 text-[15px] leading-7 text-slate">
             {state.vehicles.length === 0
-              ? "Add the vehicles you operate. Totals appear only after records are entered."
-              : `${state.vehicles.length} vehicle${state.vehicles.length === 1 ? "" : "s"} in this session.`}
+              ? "Add the vehicles you operate. Cost and downtime appear once maintenance history is available."
+              : `${state.vehicles.length} vehicle${state.vehicles.length === 1 ? "" : "s"} in this fleet.`}
           </p>
         </div>
         <Button onClick={() => setMode("add")}>Add vehicle</Button>
@@ -75,7 +75,7 @@ export default function FleetPage() {
         <div className="mt-8">
           <EmptyState
             title="No vehicles yet"
-            body="Add a vehicle to start a maintenance history. You can then enter repairs, import a CSV and compare keep, rotate and replace."
+            body="Add a vehicle to start its maintenance history. You can then upload workshop records and compare repair, rotate and replace."
             action={<Button onClick={() => setMode("add")}>Add vehicle</Button>}
           />
         </div>

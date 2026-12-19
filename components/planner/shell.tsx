@@ -59,7 +59,7 @@ export function PlannerShell({ children }: { children: ReactNode }) {
               <span className="font-display font-semibold">Planner</span>
             </div>
             <p className="hidden text-sm text-slate lg:block">
-              Records stay in this browser session until you export or reset them.
+              Fleet records stay in this browser until you export or reset them.
             </p>
             <button
               type="button"

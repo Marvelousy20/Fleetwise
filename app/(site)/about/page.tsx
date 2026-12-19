@@ -43,14 +43,16 @@ export default function AboutPage() {
               compare over the same period.
             </p>
             <p>
-              Fleetwise keeps those questions attached to the vehicle. Recorded history, user assumptions
-              and calculated comparisons stay distinct, so a planning figure is never presented as a
-              guaranteed outcome.
+              Fleetwise is designed to keep those questions attached to the vehicle. Operators upload
+              the records they already have. AI is intended to read that history, surface recurring
+              repairs and forecast cost and downtime with uncertainty, so a planning figure is never
+              presented as a guaranteed outcome. The next step is a comparison of repair, rotate or
+              replace.
             </p>
             <p>
-              The product is intended for commercial delivery, logistics and field-service fleets worldwide.
-              Currency and distance units stay with the records you enter. Vehicles are not treated as
-              interchangeable just because they share a depot.
+              The product is for commercial delivery, logistics and field-service fleets worldwide.
+              Vehicles are not treated as interchangeable just because they share a depot. Currency,
+              mileage and operating pattern stay with the vehicle they belong to.
             </p>
           </div>
         </Container>
@@ -62,7 +64,7 @@ export default function AboutPage() {
             Plan the next vehicle decision with the records you already have
           </h2>
           <p className="mt-3 max-w-2xl text-base leading-7 text-slate">
-            Start in the planner, add a vehicle and build the history from the repairs you can document.
+            Start in the planner with the vehicles and workshop records your operation already has.
           </p>
           <div className="mt-6">
             <ButtonLink href="/planner">Explore the planner</ButtonLink>

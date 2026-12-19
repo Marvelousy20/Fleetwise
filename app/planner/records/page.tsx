@@ -100,73 +100,17 @@ export default function RecordsPage() {
       <div>
         <h1 className="font-display text-2xl font-semibold">Records</h1>
         <p className="mt-2 max-w-2xl text-[15px] leading-7 text-slate">
-          Enter repairs against a vehicle, or import a CSV after mapping columns. Files stay in this
-          browser and are not sent to a server.
+          Upload workshop invoices, maintenance records, mileage readings and breakdown logs. Files
+          stay in this browser and are not sent to a server.
         </p>
       </div>
 
-      {state.vehicles.length === 0 ? (
-        <EmptyState
-          title="Add a vehicle first"
-          body="Records need a vehicle. Open Fleet, add the vehicle, then return here to enter repairs."
-        />
-      ) : (
-        <form onSubmit={onManualSubmit} className="rounded-[12px] border border-line bg-white p-5" noValidate>
-          <h2 className="font-display text-lg font-semibold">Enter a repair</h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <Field label="Vehicle" htmlFor="vehicleId" error={errors.vehicleId}>
-              <SelectInput id="vehicleId" name="vehicleId" defaultValue="">
-                <option value="">Choose a vehicle</option>
-                {state.vehicles.map((vehicle) => (
-                  <option key={vehicle.id} value={vehicle.id}>
-                    {vehicle.identifier}
-                  </option>
-                ))}
-              </SelectInput>
-            </Field>
-            <Field label="Repair date" htmlFor="date" error={errors.date}>
-              <TextInput id="date" name="date" type="date" />
-            </Field>
-            <Field label="Category" htmlFor="category" error={errors.category}>
-              <SelectInput id="category" name="category" defaultValue="">
-                <option value="">Choose a category</option>
-                {REPAIR_CATEGORIES.map((item) => (
-                  <option key={item.value} value={item.value}>
-                    {item.label}
-                  </option>
-                ))}
-              </SelectInput>
-            </Field>
-            <Field label="Cost" htmlFor="cost" error={errors.cost}>
-              <TextInput id="cost" name="cost" inputMode="decimal" />
-            </Field>
-            <Field label="Odometer (optional)" htmlFor="odometer" error={errors.odometer}>
-              <TextInput id="odometer" name="odometer" inputMode="decimal" />
-            </Field>
-            <Field label="Downtime days (optional)" htmlFor="downtimeDays" error={errors.downtimeDays}>
-              <TextInput id="downtimeDays" name="downtimeDays" inputMode="decimal" />
-            </Field>
-          </div>
-          <div className="mt-4">
-            <Field label="Description" htmlFor="description" error={errors.description}>
-              <TextArea id="description" name="description" rows={3} />
-            </Field>
-          </div>
-          <label className="mt-4 flex min-h-11 items-center gap-2 text-sm">
-            <input type="checkbox" name="breakdown" />
-            This repair followed a breakdown
-          </label>
-          <div className="mt-4">
-            <Button type="submit">Save record</Button>
-          </div>
-        </form>
-      )}
-
       <div className="rounded-[12px] border border-line bg-white p-5">
-        <h2 className="font-display text-lg font-semibold">Import a file</h2>
+        <h2 className="font-display text-lg font-semibold">Upload fleet records</h2>
         <p className="mt-2 text-[15px] leading-7 text-slate">
-          CSV import requires column mapping, validation and confirmation. PDF or image files can be
-          selected so you can note the filename; their contents are not extracted.
+          Add workshop files for the fleet. Spreadsheet exports can be reviewed before records are
+          added. Invoice PDFs and photos can be kept for reference; figures are not extracted from
+          those files in the planner.
         </p>
         <input
           className="mt-4 block w-full text-sm"
@@ -182,7 +126,7 @@ export default function RecordsPage() {
 
         {step === "map" && parsed ? (
           <div className="mt-5 space-y-3">
-            <h3 className="font-medium">Map columns</h3>
+            <h3 className="font-medium">Match columns</h3>
             {CSV_FIELDS.map((field) => (
               <Field key={field} label={CSV_FIELD_LABELS[field]} htmlFor={`map-${field}`}>
                 <SelectInput
@@ -205,14 +149,14 @@ export default function RecordsPage() {
                 setStep("review");
               }}
             >
-              Validate rows
+              Review rows
             </Button>
           </div>
         ) : null}
 
         {step === "review" && review ? (
           <div className="mt-5">
-            <h3 className="font-medium">Review import</h3>
+            <h3 className="font-medium">Review upload</h3>
             <p className="mt-2 text-sm text-slate">
               {review.valid.length} valid row{review.valid.length === 1 ? "" : "s"}, {review.issues.length}{" "}
               issue{review.issues.length === 1 ? "" : "s"}.
@@ -271,20 +215,80 @@ export default function RecordsPage() {
                 }}
                 disabled={review.valid.length === 0}
               >
-                Confirm import
+                Confirm upload
               </Button>
               <Button variant="secondary" onClick={() => setStep("map")}>
-                Back to mapping
+                Back to columns
               </Button>
             </div>
           </div>
         ) : null}
       </div>
 
+      {state.vehicles.length === 0 ? (
+        <EmptyState
+          title="Add a vehicle first"
+          body="Maintenance history needs a vehicle. Open Fleet, add the vehicle, then return here to upload records."
+        />
+      ) : (
+        <form onSubmit={onManualSubmit} className="rounded-[12px] border border-line bg-white p-5" noValidate>
+          <h2 className="font-display text-lg font-semibold">Add a missing repair</h2>
+          <p className="mt-2 text-[15px] leading-7 text-slate">
+            Use this when a workshop record is not in the uploaded files.
+          </p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <Field label="Vehicle" htmlFor="vehicleId" error={errors.vehicleId}>
+              <SelectInput id="vehicleId" name="vehicleId" defaultValue="">
+                <option value="">Choose a vehicle</option>
+                {state.vehicles.map((vehicle) => (
+                  <option key={vehicle.id} value={vehicle.id}>
+                    {vehicle.identifier}
+                  </option>
+                ))}
+              </SelectInput>
+            </Field>
+            <Field label="Repair date" htmlFor="date" error={errors.date}>
+              <TextInput id="date" name="date" type="date" />
+            </Field>
+            <Field label="Category" htmlFor="category" error={errors.category}>
+              <SelectInput id="category" name="category" defaultValue="">
+                <option value="">Choose a category</option>
+                {REPAIR_CATEGORIES.map((item) => (
+                  <option key={item.value} value={item.value}>
+                    {item.label}
+                  </option>
+                ))}
+              </SelectInput>
+            </Field>
+            <Field label="Cost" htmlFor="cost" error={errors.cost}>
+              <TextInput id="cost" name="cost" inputMode="decimal" />
+            </Field>
+            <Field label="Odometer (optional)" htmlFor="odometer" error={errors.odometer}>
+              <TextInput id="odometer" name="odometer" inputMode="decimal" />
+            </Field>
+            <Field label="Downtime days (optional)" htmlFor="downtimeDays" error={errors.downtimeDays}>
+              <TextInput id="downtimeDays" name="downtimeDays" inputMode="decimal" />
+            </Field>
+          </div>
+          <div className="mt-4">
+            <Field label="Description" htmlFor="description" error={errors.description}>
+              <TextArea id="description" name="description" rows={3} />
+            </Field>
+          </div>
+          <label className="mt-4 flex min-h-11 items-center gap-2 text-sm">
+            <input type="checkbox" name="breakdown" />
+            This repair followed a breakdown
+          </label>
+          <div className="mt-4">
+            <Button type="submit">Save record</Button>
+          </div>
+        </form>
+      )}
+
       <div>
-        <h2 className="font-display text-lg font-semibold">Entered records</h2>
+        <h2 className="font-display text-lg font-semibold">Fleet records</h2>
         {state.records.length === 0 ? (
-          <p className="mt-3 text-[15px] text-slate">No repair records in this session.</p>
+          <p className="mt-3 text-[15px] text-slate">No maintenance records in this fleet yet.</p>
         ) : (
           <div className="mt-4 overflow-x-auto rounded-[12px] border border-line bg-white">
             <table className="min-w-full text-left text-sm">
@@ -309,7 +313,7 @@ export default function RecordsPage() {
                       <td className="px-4 py-3">{categoryLabel(record.category)}</td>
                       <td className="px-4 py-3 tabular">{formatMoney(record.cost, record.currency)}</td>
                       <td className="px-4 py-3">
-                        {record.source.type === "csv" ? record.source.filename : "Manual entry"}
+                        {record.source.type === "csv" ? record.source.filename : "Added in planner"}
                       </td>
                       <td className="px-4 py-3">
                         <Button variant="secondary" onClick={() => removeRecord(record.id)}>

@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 };
 
 const included = [
-  "Vehicle records with identifier, odometer, currency and optional route intensity",
-  "Manual repair entry and local CSV import with column mapping and duplicate review",
-  "Vehicle history covering recorded spend, repeat categories, downtime and missing details",
-  "Keep, rotate and replace comparison using the assumptions you enter",
-  "Priority sorting by recorded spend, downtime or a projected cost you provide",
-  "Local export and reset of the records held in the current browser session",
+  "Upload of workshop invoices, maintenance records, mileage readings and breakdown logs",
+  "AI intended to read that history, identify recurring repairs and build a cost and downtime record for each vehicle",
+  "Forecasts of expected maintenance spend and downtime, presented with uncertainty",
+  "Repair, rotate and replace comparison based on financial and operational impact",
+  "Priority views for vehicles becoming more expensive to keep in service",
+  "Export of the fleet records held for the current planning session",
 ];
 
 export default function PricingPage() {

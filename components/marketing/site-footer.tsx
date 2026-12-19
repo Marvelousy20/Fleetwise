@@ -9,7 +9,7 @@ export function SiteFooter() {
         <div className="md:col-span-5">
           <Logo />
           <p className="mt-4 max-w-sm text-[15px] leading-7 text-slate">
-            Maintenance planning for commercial delivery, logistics and field-service fleets.
+            AI-powered maintenance and replacement planning for commercial fleets.
           </p>
         </div>
         <div className="grid grid-cols-3 gap-6 md:col-span-7">

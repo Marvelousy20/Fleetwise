@@ -25,7 +25,7 @@ export default function PrivacyPage() {
               {legalConfig.contactEmail || legalConfig.contactEndpoint
                 ? "If you send an enquiry, we receive the details you include, such as your name, business email, company, optional fleet size, topic and message. "
                 : ""}
-              If you use the planner, you may enter vehicle identifiers, registrations, repair
+              If you use the planner, you may add vehicle identifiers, registrations, repair
               descriptions, costs, odometer readings and downtime.
             </p>
           </section>
@@ -38,9 +38,11 @@ export default function PrivacyPage() {
               You can export a copy before you reset.
             </p>
             <p className="mt-3">
-              CSV files selected for import are read in the browser so columns can be mapped and rows
-              validated. PDF or image files, if selected, are not analysed and are not uploaded. Raw
-              uploaded files are not retained after the import review.
+              Spreadsheet files selected for import are read in the browser so columns can be matched
+              and rows checked before they are added. PDF or image files, if selected, are not analysed
+              and are not uploaded. Raw uploaded files are not retained after the import review.
+              Fleetwise is designed to use AI to understand maintenance history; that processing is not
+              part of the current planner, and files are not sent to an AI service.
             </p>
           </section>
           <section>

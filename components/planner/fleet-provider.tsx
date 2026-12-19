@@ -19,6 +19,7 @@ import {
   type RepairRecord,
   type Vehicle,
 } from "@/lib/domain/types";
+import { useHydrated } from "@/components/planner/use-hydrated";
 import { createSessionRepository } from "@/lib/storage/session-repository";
 
 type FleetContextValue = {
@@ -91,7 +92,7 @@ export function FleetProvider({ children }: { children: ReactNode }) {
   const stored = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const mounted = useSyncExternalStore(subscribeMounted, getMountedSnapshot, getServerMountedSnapshot);
   const state = mounted ? stored : serverSnapshot;
-  const ready = mounted;
+  const ready = mounted && hydrated;
 
   useEffect(() => {
     hydrateFromSession();
@@ -180,7 +181,11 @@ export function FleetProvider({ children }: { children: ReactNode }) {
 
 export function useFleet() {
   const context = useContext(FleetContext);
+  const hydrated = useHydrated();
   if (!context) throw new Error("useFleet must be used within FleetProvider");
+  if (!hydrated) {
+    return { ...context, ready: false, state: serverSnapshot };
+  }
   return context;
 }
 

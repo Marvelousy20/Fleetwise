@@ -1,8 +1,8 @@
 # Fleetwise
 
-Fleetwise is a fleet maintenance and replacement planning frontend for commercial delivery, logistics and field-service operators.
+Fleetwise is an AI-powered fleet maintenance and replacement planning frontend for commercial delivery, logistics and field-service operators.
 
-The public site explains the product. The planner lets an operator add vehicles, record repairs, import a mapped CSV and compare keep, rotate and replace using figures they enter. Planner records stay in the browser session.
+The public site explains the intended product: upload fleet records, let AI understand each vehicle, forecast costs and downtime, then decide whether to repair, rotate or replace. The current planner is frontend-only. It stores vehicles and workshop records in the browser session and compares keep, rotate and replace from the figures available there. It does not run AI processing or invent forecasts.
 
 ## Scripts
 

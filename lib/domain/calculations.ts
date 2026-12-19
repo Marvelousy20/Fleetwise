@@ -49,7 +49,7 @@ function midpoint(range: RangeInput): number | undefined {
 }
 
 function rangeLabel(range: RangeInput, format: (value: number) => string): string {
-  if (range.low === undefined && range.high === undefined) return "Not entered";
+  if (range.low === undefined && range.high === undefined) return "Not recorded";
   if (range.low !== undefined && range.high !== undefined) {
     return `${format(range.low)} – ${format(range.high)}`;
   }
@@ -329,7 +329,7 @@ export function compareDecision(
           label: "Route reassignment",
           value:
             assumptions.rotate.reassignmentCost === undefined
-              ? "Not entered"
+              ? "Not recorded"
               : formatMoney(assumptions.rotate.reassignmentCost),
         },
         {
@@ -356,35 +356,35 @@ export function compareDecision(
           label: "Purchase price",
           value:
             assumptions.replace.purchasePrice === undefined
-              ? "Not entered"
+              ? "Not recorded"
               : formatMoney(assumptions.replace.purchasePrice),
         },
         {
           label: "Financing costs",
           value:
             assumptions.replace.financingCosts === undefined
-              ? "Not entered"
+              ? "Not recorded"
               : formatMoney(assumptions.replace.financingCosts),
         },
         {
           label: "Route reassignment",
           value:
             assumptions.replace.routeReassignmentCost === undefined
-              ? "Not entered"
+              ? "Not recorded"
               : formatMoney(assumptions.replace.routeReassignmentCost),
         },
         {
           label: "Resale proceeds",
           value:
             assumptions.replace.resaleProceeds === undefined
-              ? "Not entered"
+              ? "Not recorded"
               : formatMoney(assumptions.replace.resaleProceeds),
         },
         {
           label: "Cash outlay",
           value: replaceHasCash
             ? `${formatMoney(replaceCashValue)} (purchase + financing + reassignment − resale)`
-            : "Not entered",
+            : "Not recorded",
         },
         {
           label: "Downtime days",
@@ -451,7 +451,7 @@ export function rankVehicles(
     } else if (sort === "downtime") {
       reason = `Ranked ${position} because recorded downtime is ${row.downtimeDays} days.`;
     } else {
-      reason = `Ranked ${position} because the projected repair cost you entered is ${row.projected} ${row.vehicle.currency}.`;
+      reason = `Ranked ${position} because the projected repair cost is ${row.projected} ${row.vehicle.currency}.`;
     }
     return { ...row, reason };
   });

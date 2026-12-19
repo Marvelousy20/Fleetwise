@@ -125,7 +125,8 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ id: st
         <h2 className="font-display text-lg font-semibold">Maintenance history</h2>
         {records.length === 0 ? (
           <p className="mt-3 text-[15px] text-slate">
-            No repairs recorded for this vehicle. Add a record from the Records page.
+            No maintenance history is available for this vehicle yet. Upload or add records from the
+            Records page.
           </p>
         ) : (
           <div className="mt-4 overflow-x-auto rounded-[12px] border border-line bg-white">

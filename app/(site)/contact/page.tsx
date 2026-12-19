@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 };
 
 const topics = [
-  { title: "Fleet planning", body: "How to structure vehicle history, downtime and keep, rotate or replace comparisons." },
+  { title: "Fleet planning", body: "How Fleetwise approaches maintenance history, downtime and repair, rotate or replace decisions." },
   { title: "Pricing", body: "Per-vehicle monthly pricing, the monthly minimum and enterprise quotes." },
-  { title: "Business requirements", body: "Fleet size, currencies, units and the records you expect to work with." },
+  { title: "Business requirements", body: "Fleet size, operating countries and the workshop records your teams already keep." },
 ];
 
 export default function ContactPage() {

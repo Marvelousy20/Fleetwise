@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/marketing/page-shell";
+import { WorkflowSteps } from "@/components/marketing/workflow";
 import { brand } from "@/lib/brand";
 import { formatMoney } from "@/lib/format";
 import { monthlyPrice, pricing } from "@/lib/pricing";
@@ -14,12 +15,12 @@ export const metadata: Metadata = {
 const outcomes = [
   {
     title: "Repair cost",
-    body: "See what each vehicle has already cost to keep on the road, using the invoices and workshop records you enter.",
+    body: "See what each vehicle has already cost to keep on the road, using workshop invoices and maintenance history.",
     icon: CostIcon,
   },
   {
     title: "Downtime",
-    body: "Record days out of service and compare how downtime changes the economics of keeping or replacing a vehicle.",
+    body: "Anticipate days out of service and compare how downtime changes the economics of keeping or replacing a vehicle.",
     icon: DowntimeIcon,
   },
   {
@@ -27,13 +28,6 @@ const outcomes = [
     body: "Put keep, rotate and replace on the same horizon so the next decision is based on the full operating cost.",
     icon: ReplaceIcon,
   },
-];
-
-const steps = [
-  { n: "01", title: "Bring records together", body: "Add vehicles, then enter repairs by hand or import a mapped CSV." },
-  { n: "02", title: "Understand vehicle history", body: "Review spending, repeat categories, downtime and gaps in the record." },
-  { n: "03", title: "Compare options", body: "Enter your own keep, rotate and replace assumptions for the same period." },
-  { n: "04", title: "Decide what to do next", body: "Use the comparison and the underlying records to plan the next action." },
 ];
 
 export default function HomePage() {
@@ -106,39 +100,22 @@ export default function HomePage() {
               Understand recurring repairs
             </h2>
             <p className="mt-4 text-base leading-7 text-slate">
-              A single invoice rarely explains whether another repair is economical. Fleetwise keeps each
-              vehicle’s maintenance history together so repeat categories, recorded downtime and missing
-              details stay visible before the next decision.
+              A single invoice rarely explains whether another repair is economical. Fleetwise is
+              designed to keep each vehicle’s maintenance history together so AI can surface repeat
+              work, downtime and missing details before the next decision.
             </p>
             <ul className="mt-5 space-y-3 text-[15px] leading-7 text-asphalt">
-              <li>Plan maintenance spending from the costs you have actually recorded.</li>
+              <li>Plan maintenance spending from the costs already sitting in workshop history.</li>
               <li>See which vehicles keep returning for the same type of work.</li>
-              <li>Treat missing downtime or odometer readings as not recorded, not as zero.</li>
+              <li>Spot vehicles whose downtime and repair pattern are becoming harder to carry.</li>
             </ul>
           </div>
         </Container>
       </section>
 
-      <section className="border-y border-line bg-white py-12 md:py-16">
+      <section className="border-y border-line bg-mineral py-10 md:py-12">
         <Container>
-          <h2 className="font-display text-[1.75rem] font-semibold tracking-[-0.03em] md:text-[2rem]">
-            From records to a decision
-          </h2>
-          <ol className="relative mt-8 grid gap-6 md:grid-cols-4">
-            <span
-              aria-hidden="true"
-              className="absolute top-5 right-6 left-6 hidden h-px bg-line md:block"
-            />
-            {steps.map((step) => (
-              <li key={step.n} className="relative">
-                <span className="relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest bg-white font-display text-sm font-semibold text-forest">
-                  {step.n}
-                </span>
-                <h3 className="mt-4 font-display text-lg font-semibold">{step.title}</h3>
-                <p className="mt-2 text-[15px] leading-7 text-slate">{step.body}</p>
-              </li>
-            ))}
-          </ol>
+          <WorkflowSteps />
         </Container>
       </section>
 
@@ -148,21 +125,22 @@ export default function HomePage() {
             Compare keep, rotate and replace on the same horizon
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-7 text-[#d5ddd6]">
-            The planner separates cash outlay, downtime and resale. A manual comparison uses the figures
-            you enter. It is not an automated forecast.
+            Fleetwise separates cash outlay, downtime and resale so the financial and operational
+            impact of each option stays visible. Forecasts support the decision; they do not guarantee
+            future costs.
           </p>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             <CompareCard
               title="Keep"
-              body="Use expected repair ranges, downtime days and a downtime cost per day for the period you choose."
+              body="Weigh expected repair spend and downtime against the cost of keeping the vehicle in its current duty."
             />
             <CompareCard
               title="Rotate"
-              body="Enter remaining repair cost and route reassignment only where you have evidence. Rotation is not assumed to save money."
+              body="Consider reassigning the vehicle to lighter work where the fleet data supports a change of duty."
             />
             <CompareCard
               title="Replace"
-              body="Set purchase price, financing, resale proceeds and any replacement downtime, then review the cash and economic totals."
+              body="Compare purchase, financing, resale and remaining operating cost before another repair cycle begins."
             />
           </div>
         </Container>
@@ -226,8 +204,8 @@ export default function HomePage() {
             Start with the vehicles you already operate
           </h2>
           <p className="mt-3 max-w-2xl text-base leading-7 text-slate">
-            Add a vehicle, record the repairs you know, and compare keep, rotate and replace using your
-            own figures. Records stay in this browser session until you export or reset them.
+            Upload the records you already have, review each vehicle’s cost and downtime history, and
+            compare whether to repair, rotate or replace.
           </p>
           <div className="mt-6">
             <ButtonLink href="/planner">{brand.primaryCta}</ButtonLink>

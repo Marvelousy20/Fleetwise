@@ -31,7 +31,7 @@ export default function SettingsPage() {
       <div>
         <h1 className="font-display text-2xl font-semibold">Settings</h1>
         <p className="mt-2 text-[15px] leading-7 text-slate">
-          Planner records are stored in this browser session only. They are not synchronised across
+          Fleet records for this planner stay in the current browser. They are not synchronised across
           devices and they are not sent to Fleetwise servers.
         </p>
       </div>
@@ -71,7 +71,7 @@ export default function SettingsPage() {
       <div className="rounded-[12px] border border-line bg-white p-5">
         <h2 className="font-display text-lg font-semibold">Currency conversion</h2>
         <p className="mt-2 text-[15px] leading-7 text-slate">
-          Totals stay in their original currencies unless you enter a conversion rate. Fleetwise does
+          Totals stay in their original currencies unless a conversion rate is added. Fleetwise does
           not fetch market rates.
         </p>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
@@ -130,8 +130,7 @@ export default function SettingsPage() {
       <div className="rounded-[12px] border border-line bg-white p-5">
         <h2 className="font-display text-lg font-semibold">Export</h2>
         <p className="mt-2 text-[15px] leading-7 text-slate">
-          Download the vehicles and records held in this session. Spreadsheet formulas in exported
-          text are neutralised.
+          Download the vehicles and records held in this session for use outside the planner.
         </p>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">
           <Button
