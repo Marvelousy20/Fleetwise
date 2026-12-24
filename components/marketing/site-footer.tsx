@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
-import { brand, footerNav } from "@/lib/brand";
+import { brand, footerNav, legalConfig } from "@/lib/brand";
 
 export function SiteFooter() {
   return (
@@ -11,6 +11,13 @@ export function SiteFooter() {
           <p className="mt-4 max-w-sm text-[15px] leading-7 text-slate">
             AI-powered maintenance and replacement planning for commercial fleets.
           </p>
+          {legalConfig.contactEmail ? (
+            <p className="mt-3 text-[15px] leading-7 text-slate">
+              <a className="font-medium text-forest underline" href={`mailto:${legalConfig.contactEmail}`}>
+                {legalConfig.contactEmail}
+              </a>
+            </p>
+          ) : null}
         </div>
         <div className="grid grid-cols-3 gap-6 md:col-span-7">
           <FooterGroup title="Product" items={footerNav.product} />

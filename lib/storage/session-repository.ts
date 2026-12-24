@@ -19,7 +19,7 @@ export function createSessionRepository(
   return {
     load() {
       try {
-        const raw = storage.getItem(brand.storageKey);
+        const raw = storage.getItem(brand.storageKey) ?? storage.getItem(brand.legacyStorageKey);
         if (!raw) return emptyFleetState();
         const parsed = JSON.parse(raw) as unknown;
         return isFleetState(parsed) ? parsed : emptyFleetState();
@@ -29,9 +29,11 @@ export function createSessionRepository(
     },
     save(state) {
       storage.setItem(brand.storageKey, JSON.stringify(state));
+      storage.removeItem(brand.legacyStorageKey);
     },
     clear() {
       storage.removeItem(brand.storageKey);
+      storage.removeItem(brand.legacyStorageKey);
     },
   };
 }

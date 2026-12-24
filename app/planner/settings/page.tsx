@@ -32,7 +32,7 @@ export default function SettingsPage() {
         <h1 className="font-display text-2xl font-semibold">Settings</h1>
         <p className="mt-2 text-[15px] leading-7 text-slate">
           Fleet records for this planner stay in the current browser. They are not synchronised across
-          devices and they are not sent to Fleetwise servers.
+          devices and they are not sent to afozfleet.com servers.
         </p>
       </div>
 
@@ -71,7 +71,7 @@ export default function SettingsPage() {
       <div className="rounded-[12px] border border-line bg-white p-5">
         <h2 className="font-display text-lg font-semibold">Currency conversion</h2>
         <p className="mt-2 text-[15px] leading-7 text-slate">
-          Totals stay in their original currencies unless a conversion rate is added. Fleetwise does
+          Totals stay in their original currencies unless a conversion rate is added. afozfleet.com does
           not fetch market rates.
         </p>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
@@ -135,14 +135,14 @@ export default function SettingsPage() {
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">
           <Button
             variant="secondary"
-            onClick={() => downloadText("fleetwise-records.csv", exportFleetCsv(state), "text/csv")}
+            onClick={() => downloadText("afozfleet-records.csv", exportFleetCsv(state), "text/csv")}
           >
             Export CSV
           </Button>
           <Button
             variant="secondary"
             onClick={() =>
-              downloadText("fleetwise-session.json", exportFleetJson(state), "application/json")
+              downloadText("afozfleet-session.json", exportFleetJson(state), "application/json")
             }
           >
             Export JSON

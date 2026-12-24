@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { brand } from "@/lib/brand";
 
 const topics = [
   "Fleet planning",
@@ -67,7 +68,7 @@ export function ContactForm({ email, endpoint }: { email: string; endpoint: stri
       ]
         .filter(Boolean)
         .join("\n");
-      window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Fleetwise enquiry: ${topic}`)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(`${brand.name} enquiry: ${topic}`)}&body=${encodeURIComponent(body)}`;
     }
   }
 

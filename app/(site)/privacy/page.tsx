@@ -4,7 +4,7 @@ import { brand, legalConfig } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Fleetwise handles information provided through the website and planner.",
+  description: "How afozfleet.com handles information provided through the website and planner.",
 };
 
 export default function PrivacyPage() {
@@ -14,7 +14,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageIntro title="Privacy Policy">
-        This policy explains how {operator} handles information when you use the Fleetwise website and
+        This policy explains how {operator} handles information when you use the afozfleet.com website and
         planner.
       </PageIntro>
       <Container className="max-w-[760px] pb-16">
@@ -33,7 +33,7 @@ export default function PrivacyPage() {
             <h2 className="font-display text-xl font-semibold text-asphalt">Planner records</h2>
             <p className="mt-3">
               Vehicles, repair records, comparison assumptions and planner settings are stored in this
-              browser session only. They are not transmitted to Fleetwise servers. Closing the browser
+              browser session only. They are not transmitted to afozfleet.com servers. Closing the browser
               session, or using the reset control in Settings, removes those records from the browser.
               You can export a copy before you reset.
             </p>
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
               Spreadsheet files selected for import are read in the browser so columns can be matched
               and rows checked before they are added. PDF or image files, if selected, are not analysed
               and are not uploaded. Raw uploaded files are not retained after the import review.
-              Fleetwise is designed to use AI to understand maintenance history; that processing is not
+              afozfleet.com is designed to use AI to understand maintenance history; that processing is not
               part of the current planner, and files are not sent to an AI service.
             </p>
           </section>
@@ -58,7 +58,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="font-display text-xl font-semibold text-asphalt">Hosting and communications</h2>
             <p className="mt-3">
-              The website is delivered by the hosting provider used to publish Fleetwise. Standard
+              The website is delivered by the hosting provider used to publish afozfleet.com. Standard
               technical logs, such as IP address, browser type and requested pages, may be processed by
               that host to operate and secure the site.
               {legalConfig.contactEmail || legalConfig.contactEndpoint
@@ -73,7 +73,7 @@ export default function PrivacyPage() {
               {legalConfig.contactEmail || legalConfig.contactEndpoint
                 ? " Enquiry messages are kept only for as long as needed to respond and to keep a record of the correspondence."
                 : ""}{" "}
-              Fleetwise does not sell personal information. Information is shared only with providers
+              afozfleet.com does not sell personal information. Information is shared only with providers
               needed to host the website
               {legalConfig.contactEmail || legalConfig.contactEndpoint
                 ? " or deliver a message you send"
