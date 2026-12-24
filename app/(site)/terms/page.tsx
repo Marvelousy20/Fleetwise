@@ -4,7 +4,7 @@ import { brand, legalConfig } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "Terms for authorised business use of the afozfleet.com website and planner.",
+  description: "Terms for authorised business use of the afozfleet website and planner.",
 };
 
 export default function TermsPage() {
@@ -13,14 +13,14 @@ export default function TermsPage() {
   return (
     <>
       <PageIntro title="Terms of Service">
-        These terms apply to business use of the afozfleet.com website and planner operated by {operator}.
+        These terms apply to business use of the afozfleet website and planner operated by {operator}.
       </PageIntro>
       <Container className="max-w-[760px] pb-16">
         <article className="space-y-8 text-[15px] leading-7 text-slate">
           <section>
             <h2 className="font-display text-xl font-semibold text-asphalt">Authorised business use</h2>
             <p className="mt-3">
-              afozfleet.com is provided for commercial fleet operators and people acting for those
+              afozfleet is provided for commercial fleet operators and people acting for those
               businesses. You may use the planner to organise maintenance records and compare keep,
               rotate and replace options for vehicles your organisation operates or manages.
             </p>
@@ -54,14 +54,14 @@ export default function TermsPage() {
           <section>
             <h2 className="font-display text-xl font-semibold text-asphalt">Intellectual property</h2>
             <p className="mt-3">
-              The afozfleet.com name, site design and planner software belong to {operator}. Records you
+              The afozfleet name, site design and planner software belong to {operator}. Records you
               add remain yours. You may export those records for your own business use.
             </p>
           </section>
           <section>
             <h2 className="font-display text-xl font-semibold text-asphalt">Liability</h2>
             <p className="mt-3">
-              afozfleet.com is provided for planning support. To the extent permitted by law, {operator} is
+              afozfleet is provided for planning support. To the extent permitted by law, {operator} is
               not liable for decisions made solely on planner outputs, for incomplete records, or for
               loss arising from vehicle downtime, repair choices or replacement timing. Nothing in these
               terms limits liability that cannot be limited by law.

@@ -31,7 +31,7 @@ const steps = [
 
 export function WorkflowSteps({
   heading = "From fleet records to a replacement decision",
-  intro = "afozfleet.com is designed to turn workshop history into a clearer view of cost, downtime and the next vehicle decision.",
+  intro = "afozfleet is designed to turn workshop history into a clearer view of cost, downtime and the next vehicle decision.",
 }: {
   heading?: string;
   intro?: string;
