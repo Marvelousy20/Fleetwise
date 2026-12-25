@@ -1,10 +1,10 @@
 export const brand = {
-  name: "afozfleet",
+  name: "Afozfleet",
   headline: "Know when to repair. Know when to replace.",
   supporting:
     "Turn maintenance records into clearer fleet decisions. Understand repair costs, anticipate downtime and compare the economics of keeping, rotating or replacing vehicles.",
   description:
-    "afozfleet is an AI-powered fleet maintenance and replacement planning platform for commercial operators. Understand expenditure, anticipate downtime and decide whether to repair, rotate or replace vehicles.",
+    "Afozfleet is an AI-powered fleet maintenance and replacement planning platform for commercial operators. Understand expenditure, anticipate downtime and decide whether to repair, rotate or replace vehicles.",
   primaryCta: "Explore the planner",
   secondaryCta: "See how it works",
   storageKey: "afozfleet.session.v1",

@@ -32,7 +32,7 @@ export default function SettingsPage() {
         <h1 className="font-display text-2xl font-semibold">Settings</h1>
         <p className="mt-2 text-[15px] leading-7 text-slate">
           Fleet records for this planner stay in the current browser. They are not synchronised across
-          devices and they are not sent to afozfleet servers.
+          devices and they are not sent to Afozfleet servers.
         </p>
       </div>
 
@@ -71,7 +71,7 @@ export default function SettingsPage() {
       <div className="rounded-[12px] border border-line bg-white p-5">
         <h2 className="font-display text-lg font-semibold">Currency conversion</h2>
         <p className="mt-2 text-[15px] leading-7 text-slate">
-          Totals stay in their original currencies unless a conversion rate is added. afozfleet does
+          Totals stay in their original currencies unless a conversion rate is added. Afozfleet does
           not fetch market rates.
         </p>
         <div className="mt-4 grid gap-3 md:grid-cols-3">

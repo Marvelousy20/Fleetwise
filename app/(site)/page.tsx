@@ -100,7 +100,7 @@ export default function HomePage() {
               Understand recurring repairs
             </h2>
             <p className="mt-4 text-base leading-7 text-slate">
-              A single invoice rarely explains whether another repair is economical. afozfleet is
+              A single invoice rarely explains whether another repair is economical. Afozfleet is
               designed to keep each vehicle’s maintenance history together so AI can surface repeat
               work, downtime and missing details before the next decision.
             </p>
@@ -125,7 +125,7 @@ export default function HomePage() {
             Compare keep, rotate and replace on the same horizon
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-7 text-[#d5ddd6]">
-            afozfleet separates cash outlay, downtime and resale so the financial and operational
+            Afozfleet separates cash outlay, downtime and resale so the financial and operational
             impact of each option stays visible. Forecasts support the decision; they do not guarantee
             future costs.
           </p>

@@ -6,14 +6,14 @@ import { Container, PageIntro } from "@/components/marketing/page-shell";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "afozfleet helps commercial fleet operators base vehicle decisions on the full cost of operating a vehicle.",
+    "Afozfleet helps commercial fleet operators base vehicle decisions on the full cost of operating a vehicle.",
 };
 
 export default function AboutPage() {
   return (
     <>
-      <PageIntro title="About afozfleet">
-        afozfleet is built around a simple idea: fleet decisions should be based on the full cost of
+      <PageIntro title="About Afozfleet">
+        Afozfleet is built around a simple idea: fleet decisions should be based on the full cost of
         operating a vehicle, not just its next repair bill. We help commercial fleet operators understand
         maintenance history, compare operating costs and plan vehicle replacement with greater clarity.
         Our focus is practical, evidence-led decisions that keep businesses moving.
@@ -43,7 +43,7 @@ export default function AboutPage() {
               compare over the same period.
             </p>
             <p>
-              afozfleet is designed to keep those questions attached to the vehicle. Operators upload
+              Afozfleet is designed to keep those questions attached to the vehicle. Operators upload
               the records they already have. AI is intended to read that history, surface recurring
               repairs and forecast cost and downtime with uncertainty, so a planning figure is never
               presented as a guaranteed outcome. The next step is a comparison of repair, rotate or

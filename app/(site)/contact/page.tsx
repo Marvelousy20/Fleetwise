@@ -6,11 +6,11 @@ import { legalConfig } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Ask about fleet planning, pricing or business requirements for afozfleet.",
+  description: "Ask about fleet planning, pricing or business requirements for Afozfleet.",
 };
 
 const topics = [
-  { title: "Fleet planning", body: "How afozfleet approaches maintenance history, downtime and repair, rotate or replace decisions." },
+  { title: "Fleet planning", body: "How Afozfleet approaches maintenance history, downtime and repair, rotate or replace decisions." },
   { title: "Pricing", body: "Per-vehicle monthly pricing, the monthly minimum and enterprise quotes." },
   { title: "Business requirements", body: "Fleet size, operating countries and the workshop records your teams already keep." },
 ];

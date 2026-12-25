@@ -7,7 +7,7 @@ import { pricing } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Per-vehicle monthly pricing for afozfleet, with a fleet-size calculator and enterprise quotes.",
+  description: "Per-vehicle monthly pricing for Afozfleet, with a fleet-size calculator and enterprise quotes.",
 };
 
 const included = [
@@ -23,7 +23,7 @@ export default function PricingPage() {
   return (
     <>
       <PageIntro title="Pricing">
-        afozfleet is priced per vehicle. The monthly amount is{" "}
+        Afozfleet is priced per vehicle. The monthly amount is{" "}
         {formatMoney(pricing.perVehicleMonthly, pricing.currency)} per vehicle, with a minimum of{" "}
         {formatMoney(pricing.minimumMonthly, pricing.currency)}.
       </PageIntro>

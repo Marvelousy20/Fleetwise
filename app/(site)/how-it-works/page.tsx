@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 export default function HowItWorksPage() {
   return (
     <>
-      <PageIntro title="How afozfleet works">
-        afozfleet is built to turn workshop invoices, mileage readings and breakdown logs into a
+      <PageIntro title="How Afozfleet works">
+        Afozfleet is built to turn workshop invoices, mileage readings and breakdown logs into a
         vehicle-level view of cost, downtime and the decision to repair, rotate or replace.
       </PageIntro>
 
@@ -43,7 +43,7 @@ export default function HowItWorksPage() {
               Built around the full cost of keeping a vehicle
             </h2>
             <p className="mt-3 text-[15px] leading-7 text-slate">
-              A repair bill is only one part of the decision. afozfleet is designed to connect recurring
+              A repair bill is only one part of the decision. Afozfleet is designed to connect recurring
               work, days out of service and replacement cost so operators can see which vehicles are
               becoming harder to justify.
             </p>
@@ -67,9 +67,9 @@ export default function HowItWorksPage() {
             </p>
           </div>
           <div className="rounded-[12px] border border-line bg-white p-5 md:p-6">
-            <h2 className="font-display text-xl font-semibold tracking-[-0.02em]">What afozfleet is not</h2>
+            <h2 className="font-display text-xl font-semibold tracking-[-0.02em]">What Afozfleet is not</h2>
             <p className="mt-3 text-[15px] leading-7 text-slate">
-              afozfleet is not GPS tracking, dispatch, driver monitoring or workshop booking. It does
+              Afozfleet is not GPS tracking, dispatch, driver monitoring or workshop booking. It does
               not certify that a vehicle is safe to use. Roadworthiness remains with qualified
               professionals.
             </p>
